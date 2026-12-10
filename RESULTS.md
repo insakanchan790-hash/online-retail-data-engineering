@@ -24,6 +24,9 @@ Revenue = product lines with price > 0 (postage/fees and free samples excluded),
 | R5 negative-price lines (rejected) | 5 |
 | R5 zero-price lines (kept, free samples, not revenue) | 6,014 |
 
+Total lines excluded from revenue under R5: 6,019 (5 rejected for negative price + 6,014 free samples).
+A line can appear under both R4 and R5 (for example a zero-price postage line), so these counts are not added together.
+
 ## 4. Customers
 Distinct customers (placeholder excluded): **5,942**  (235,146 lines sit under the R3 placeholder).
 
@@ -52,7 +55,10 @@ Distinct customers (placeholder excluded): **5,942**  (235,146 lines sit under t
 | R4 | 5,674 | FLAGGED: 5,674 |
 | R5 | 6,019 | FLAGGED: 6,014, REJECTED: 5 |
 | R8 | 813 | FLAGGED: 813 |
-| **Total** | **304,489** | |
+| **Total** | **304,489** | |  
+
+R3 shows 235,151 issues against 235,146 placeholder lines in the fact table: the 5 extra are the
+negative-price lines that were logged under R3 and then rejected by R5.
 
 ## 8. Checks
 - Row reconciliation: 1,067,371 read = 1,033,031 in fact + 34,335 R1 + 5 R5 rejected -> OK
