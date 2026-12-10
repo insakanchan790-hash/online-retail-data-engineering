@@ -1,0 +1,16 @@
+# Optional: quick MySQL 8 for local use.  docker compose up -d
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pw
+      MYSQL_DATABASE: retail
+      MYSQL_USER: retail
+      MYSQL_PASSWORD: retail_pw
+    ports:
+      - "3306:3306"
+    command: --local-infile=1 --character-set-server=utf8mb4
+    volumes:
+      - mysql_data:/var/lib/mysql
+volumes:
+  mysql_data:

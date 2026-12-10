@@ -1,0 +1,9 @@
+pandas>=2.2
+openpyxl>=3.1
+sqlalchemy>=2.0
+pymysql>=1.1
+cryptography>=42
+fastapi>=0.110
+uvicorn>=0.29
+python-dotenv>=1.0
+pytest>=8.0
